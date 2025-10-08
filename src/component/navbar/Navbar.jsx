@@ -3,6 +3,7 @@ import logo from '../../assets/logo.png'
 import { NavLink } from 'react-router';
 import './nav.css'
 import { Github } from 'lucide-react';
+
 const Navbar = () => {
     const list=<div className='grid grid-cols-1 gap-6 md:grid-cols-3 text-[20px]'>
         <NavLink to={"/"}>Home</NavLink>

@@ -5,6 +5,7 @@ import { Component } from 'lucide-react';
 import Home from '../pages/home/Home';
 import App from '../pages/app/App';
 import Install from '../pages/Installation/Install';
+import axios from 'axios';
 export const router=createBrowserRouter([{
       path:'/',
       Component:Root ,
@@ -12,6 +13,7 @@ export const router=createBrowserRouter([{
       children:[
         {
             index:true,
+            loader:()=>axios.get('appData.json'),
             Component:Home
         },{
             path:"app",

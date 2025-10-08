@@ -18,11 +18,11 @@ const Banner = () => {
             <img src={banner} className='mx-auto h-[400px] w-[40rem] px-3' alt="" />
             <div className='bg-linear-to-r from-[#632EE3] to-[#9F62F2]'>
                 <h1 className='text-5xl text-white p-4 font-bold'>Trusted by Millions, Built for You</h1>
-                <div className='text-white p-4 my-4 grid grid-cols-1 md:grid-cols-3 justify-between'><p>Total Downloads</p>
+                <div className='text-white p-4  grid grid-cols-1 md:grid-cols-3 justify-between'><p>Total Downloads</p>
                 <p>Total Reviews</p>
                 <p>Active apps</p></div>
            
-            <div className='text-white text-5xl my-5 grid grid-cols-1 md:grid-cols-3 justify-between'>
+            <div className='text-white text-5xl my-5 font-bold grid grid-cols-1 md:grid-cols-3 justify-between'>
                 <h1>29.6M</h1>
                 <h1>906K</h1>
                 <h1>132+</h1>
