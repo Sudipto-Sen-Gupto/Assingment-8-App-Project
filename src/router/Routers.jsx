@@ -1,8 +1,25 @@
 
 import { createBrowserRouter } from 'react-router';
 import Root from '../pages/root/Root';
+import { Component } from 'lucide-react';
+import Home from '../pages/home/Home';
+import App from '../pages/app/App';
+import Install from '../pages/Installation/Install';
 export const router=createBrowserRouter([{
       path:'/',
-      Component:Root 
+      Component:Root ,
+      errorElement:<p>404 error page not found</p>,
+      children:[
+        {
+            index:true,
+            Component:Home
+        },{
+            path:"app",
+            Component:App
+        },{
+            path:"installation",
+            Component:Install
+        }
+      ]
 }])
 

@@ -1,6 +1,15 @@
 import React from 'react';
 import logo from '../../assets/logo.png'
+import { NavLink } from 'react-router';
+import './nav.css'
+import { Github } from 'lucide-react';
 const Navbar = () => {
+    const list=<div className='grid grid-cols-1 gap-6 md:grid-cols-3 text-[20px]'>
+        <NavLink to={"/"}>Home</NavLink>
+        <NavLink to={"app"}>Apps</NavLink>
+        <NavLink to={"installation"}>Installation</NavLink>
+    </div>
+
     return (
         <div className='max-w-[1400px] mx-auto'>
             <div class="navbar bg-base-100 shadow-sm">
@@ -12,36 +21,22 @@ const Navbar = () => {
       <ul
         tabindex="0"
         class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><a>Item 1</a></li>
-        <li>
-          <a>Parent</a>
-          <ul class="p-2">
-            <li><a>Submenu 1</a></li>
-            <li><a>Submenu 2</a></li>
-          </ul>
-        </li>
-        <li><a>Item 3</a></li>
+        {
+            list
+        }
       </ul>
     </div>
     <a class="btn btn-ghost text-xl "><img src={logo} className='h-[50px] w-[50px]' alt="" /><span className='bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent'>HERO.IO</span></a>
   </div>
   <div class="navbar-center hidden lg:flex">
     <ul class="menu menu-horizontal px-1">
-      <li><a>Item 1</a></li>
-      <li>
-        <details>
-          <summary>Parent</summary>
-          <ul class="p-2">
-            <li><a>Submenu 1</a></li>
-            <li><a>Submenu 2</a></li>
-          </ul>
-        </details>
-      </li>
-      <li><a>Item 3</a></li>
+           {
+            list
+           }
     </ul>
   </div>
   <div class="navbar-end">
-    <a class="btn">Button</a>
+    <a class="btn  bg-linear-to-r from-[#632EE3] to-[#9F62F2] text-white" href='https://github.com/Sudipto-Sen-Gupto'><Github className='text-blue-600 bg-white rounded-full p-1' /> Contribute</a>
   </div>
 </div>
         </div>

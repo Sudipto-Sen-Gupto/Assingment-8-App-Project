@@ -1,9 +1,9 @@
 import React from 'react';
-
+import Banner from '../banner/Banner';
 const Home = () => {
     return (
-        <div>
-            this is home
+        <div className='max-w-[1400px] mx-auto'>
+           <Banner></Banner>
         </div>
     );
 };

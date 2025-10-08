@@ -2,8 +2,9 @@ import React from 'react';
 
 const Install = () => {
     return (
-        <div>
-            this is installation
+            
+        <div className='max-w-[1400px] mx-auto'>
+            This is installation
         </div>
     );
 };
