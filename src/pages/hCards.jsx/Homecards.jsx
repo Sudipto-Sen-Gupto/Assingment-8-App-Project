@@ -12,9 +12,9 @@ const Homecards = () => {
              <h1 className='text-4xl font-bold'>Trending Apps</h1>
              <p className='text-gray-500 my-5'>Explore All Trending Apps on the Market developed by us</p>
            </div>
-          <div className="bg-gray-200 max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-4  ">
+          <div className="bg-gray-200 max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-4  ">
             {
-                data.map(datum=><Homecard datum={datum}></Homecard>)
+                data.map(datum=><Homecard key={datum} datum={datum}></Homecard>)
             }
              
           </div>

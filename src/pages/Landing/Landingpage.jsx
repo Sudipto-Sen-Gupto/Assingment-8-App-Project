@@ -1,0 +1,60 @@
+import React from 'react';
+import { useLoaderData, useParams } from 'react-router';
+import { Download, DownloadIcon, Star, ThumbsUp } from 'lucide-react';
+import Chart from '../chart/Chart';
+
+const Landingpage = () => {
+    const {id}=useParams();
+    const intId=parseInt(id)
+    console.log(intId);
+    const data3=useLoaderData();
+   console.log(data3);
+    const singleData=data3.find(appData=>appData.id===intId);
+    console.log(singleData.title);
+    const {image,title,companyName,ratingAvg,downloads,reviews,ratings,description}=singleData;
+    
+    
+    
+    return (
+        
+            <div className='max-w-[1400px] mx-auto'>
+           <div className='p-4 md:flex gap-20'>
+            <div >
+                <img src={image} className='w-[150px] h-[150px]'  alt="" />
+            </div>
+            <div >
+                <div className='my-4'><h1 className='text-2xl font-bold'>{title}</h1>
+                <p>developedBy : <span className='text-purple-500'>{companyName}</span></p><hr /></div>
+                <div className='flex gap-20'>
+                    <div>
+                       <Download className='text-green-500'/>
+                      <p>downloads</p>
+                      <h1 className='text-2xl font-bold'>{downloads}</h1>
+                    </div>
+                    
+                    <div> <Star className='text-orange-400'/>
+                      <p>Average ratings</p>
+                      <h1 className='text-2xl font-bold'>{ratingAvg}</h1></div>
+                      <div>  <ThumbsUp className='text-white bg-purple-400 p-1'/>
+                      <p>Total reviews</p>
+                      <h1 className='text-2xl font-bold'>{reviews}</h1></div>
+                </div>
+                 <button class="btn bg-green-500 text-white my-3">Install Now   (291MB)</button>
+            </div>
+                   
+           </div>
+                  
+                  <div>
+                    <Chart ratings={ratings}></Chart>
+                  </div>
+                  <div className='my-5'>
+                        <h1 className='font-bold'>Description</h1>
+                        <p>{description}</p>
+                  </div>
+        </div>
+        
+        
+    );
+};
+
+export default Landingpage;
