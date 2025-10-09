@@ -3,8 +3,9 @@ import Homecard from "../homecard/Homecard";
 import { Link } from 'react-router';
 const Homecards = () => {
     const cardData=useLoaderData();
+    console.log(cardData);
    const data=cardData.data
-
+   
     return (
         <div className=' my-10'>
            <div className='text-center'>

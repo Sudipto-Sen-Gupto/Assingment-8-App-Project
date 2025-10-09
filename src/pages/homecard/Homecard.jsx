@@ -2,7 +2,7 @@ import React from 'react';
 import { Download,Star } from 'lucide-react';
 
 const Homecard = ({datum}) => {
-    console.log(datum);
+    // console.log(datum);
     const {image,title,downloads,ratingAvg}=datum;
     return (
         <div className='mx-auto'>

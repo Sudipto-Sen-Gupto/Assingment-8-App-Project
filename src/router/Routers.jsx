@@ -17,6 +17,7 @@ export const router=createBrowserRouter([{
             Component:Home
         },{
             path:"app",
+            loader:()=>fetch('appData.json').then(res=>res.json()),
             Component:App
         },{
             path:"installation",
