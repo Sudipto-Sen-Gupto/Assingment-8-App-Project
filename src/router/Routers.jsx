@@ -13,7 +13,7 @@ export const router=createBrowserRouter([{
       children:[
         {
             index:true,
-            loader:()=>axios.get('appData.json'),
+            loader:()=>axios.get('appData2.json'),
             Component:Home
         },{
             path:"app",
