@@ -26,12 +26,12 @@ const Install = () => {
 
     const handleClick=(type)=>{
         setSort(type)
-         if(type === "title") {
-    const sortedData = [...dat].sort((a, b) => a.title.localeCompare(b.title));
+         if(type === "Low") {
+    const sortedData = [...dat].sort((a, b) => a.download-b.download);
     setDat(sortedData);
 }
-         if(type==="rating"){
-            const sortRate=[...dat].sort((a,b)=>a.ratingAvg-b.ratingAvg)
+         if(type==="High"){
+            const sortRate=[...dat].sort((a,b)=>b.download-a.download)
             setDat(sortRate);
          }
     }
@@ -46,8 +46,8 @@ const Install = () => {
                  <div class="dropdown dropdown-bottom dropdown-center">
   <div tabindex="0" role="button" class="btn m-1">Sort By:{sort} ⬇️</div>
   <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-    <li onClick={()=>handleClick("title")}><a>Title</a></li>
-    <li onClick={()=>handleClick("rating")}><a>Rating</a></li>
+    <li onClick={()=>handleClick("Low")}><a>Low To High</a></li>
+    <li onClick={()=>handleClick("High")}><a>High To Low</a></li>
   </ul>
 </div>
                </div>
@@ -63,7 +63,7 @@ const Install = () => {
                             <h1>{d.title}</h1>
 
                             <div className='flex gap-10'>
-                                 <p className='flex'><Download className='text-green-600'/>{d.downloads}</p>
+                                 <p className='flex'><Download className='text-green-600'/>{d.download}</p>
                                 <p className='flex'><Star className='text-orange-400'/>{d.ratingAvg}</p>
                             </div>
                            
