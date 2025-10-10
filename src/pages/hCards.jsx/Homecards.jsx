@@ -3,7 +3,7 @@ import Homecard from "../homecard/Homecard";
 import { Link } from 'react-router';
 const Homecards = () => {
     const cardData=useLoaderData();
-    console.log(cardData);
+    // console.log(cardData);
    const data=cardData.data
    
     return (
@@ -14,7 +14,7 @@ const Homecards = () => {
            </div>
           <div className="bg-gray-200 max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-4  ">
             {
-                data.map(datum=><Homecard key={datum} datum={datum}></Homecard>)
+                data.map(datum=><Homecard key={datum.id} datum={datum}></Homecard>)
             }
              
           </div>

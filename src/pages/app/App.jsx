@@ -2,6 +2,7 @@ import React from 'react';
 import { useState } from 'react';
 import { useLoaderData } from 'react-router';
 import Appcard from '../Appcard/Appcard';
+import appError from "../../assets/App-Error.png"
 const App = () => {
      const data2=useLoaderData();
      const [card,setCard]=useState(data2);
@@ -37,9 +38,8 @@ const App = () => {
                    {card.length > 0 ? (
           card.map((app) => <Appcard key={app.id} data2={app} />)
         ) : (
-          <p className='text-center text-lg font-semibold p-10 col-span-4'>
-            Oops! No apps available.
-          </p>
+          <div className='md:flex items-center'><img src={appError}  alt="" />
+          <p className='text-2xl font-bold'>!OOPPSS Apps not founded</p></div>
         )}
             </div>
         </div>

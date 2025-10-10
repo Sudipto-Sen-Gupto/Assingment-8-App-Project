@@ -23,3 +23,11 @@ export const addToDB=(id)=>{
         return localStorage.setItem("read",addBooks);
     }
 }
+
+export const removeFromDB = (id) => {
+    const storedData = getStoreData(); 
+    const updatedData = storedData.filter(appId => parseInt(appId) !== id);
+    localStorage.setItem("read", JSON.stringify(updatedData));
+    return updatedData;
+}
+

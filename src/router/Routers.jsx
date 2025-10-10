@@ -8,11 +8,11 @@ import Install from '../pages/Installation/Install';
 import axios from 'axios';
 import App from '../pages/app/App';
 import Landingpage from '../pages/Landing/Landingpage';
-
+import error from "..//assets/error-404.png"
 export const router=createBrowserRouter([{
       path:'/',
       Component:Root ,
-      errorElement:<p>404 error page not found</p>,
+     
       children:[
         {
             index:true,
@@ -32,6 +32,13 @@ export const router=createBrowserRouter([{
             path:'app/landing/:id',
             loader:()=>fetch('appData.json').then(res=>res.json()),
             Component:Landingpage
+        },{
+            path:'*',
+            element:<div className=' mt-32'><img src={error} className='mx-auto'/>
+           <div className='text-center p-5'>
+             <h1 className='text-4xl font-bold my-3'>!Opps page not founded</h1><p>The page you are looking for is not available.</p>
+           </div>
+           </div>
         }
       ]
 }])

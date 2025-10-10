@@ -8,7 +8,7 @@ const Root = () => {
     return (
         <div>
             <Navbar></Navbar>
-           <Suspense fallback={<p>data loading</p>}> <Outlet></Outlet></Suspense>
+           <Suspense fallback={<p>data loading...</p>}> <Outlet></Outlet></Suspense>
             <Footer></Footer>
         </div>
     );

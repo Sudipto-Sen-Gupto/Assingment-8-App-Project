@@ -1,8 +1,8 @@
-// import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useLoaderData, useParams } from 'react-router';
-import { Download, DownloadIcon, Star, ThumbsUp } from 'lucide-react';
+import { Download, Star, ThumbsUp } from 'lucide-react';
 import Chart from '../chart/Chart';
-// import { toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { addToDB } from '../utility/utitlity';
 
 const Landingpage = () => {
@@ -15,11 +15,13 @@ const Landingpage = () => {
     console.log(singleData.title);
     const {image,title,companyName,ratingAvg,downloads,reviews,ratings,description}=singleData;
     
-    // const[click,setClick]=useState('Install Now (291MB)')
+    
+    const [installed, setInstalled] = useState(false);
+
     const handleClick=(id)=>{
           
-        //   setClick("Installed")
-        //   toast(` ${title} install `)
+           setInstalled(true);
+          toast(` ${title} install `)
          addToDB(id)
     }
 
@@ -50,7 +52,7 @@ const Landingpage = () => {
                       <p>Total reviews</p>
                       <h1 className='text-2xl font-bold'>{reviews}</h1></div>
                 </div>
-                 <button class="btn bg-green-500 text-white my-3" onClick={()=>handleClick(id)}>Install</button>
+                 <button class="btn bg-green-500 text-white my-3" onClick={()=>handleClick(id) } disabled={installed}>{installed ? "Installed" : "Install Now (291MB)"}</button>
             </div>
                    
            </div>

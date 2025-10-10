@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useLoaderData } from 'react-router';
-import { getStoreData } from '../utility/utitlity';
+import { getStoreData, removeFromDB } from '../utility/utitlity';
 
 import { Download, Star } from 'lucide-react';
+import { toast } from 'react-toastify';
 
 const Install = () => {
     const data4=useLoaderData();
@@ -15,6 +16,13 @@ const Install = () => {
           const newData=data4.filter(app=>intId.includes(app.id))
           setDat(newData);
     },[])
+    const handleUninstall = (id) => {
+    const updatedData = removeFromDB(id);
+    const newDat = dat.filter(app => app.id !== id); 
+    setDat(newDat); 
+    toast("App uninstalled");
+}
+
 
     const handleClick=(type)=>{
         setSort(type)
@@ -36,7 +44,7 @@ const Install = () => {
                <div className='flex justify-between items-center p-3 '>
                  <h1 className='font-bold text-[20px] my-4'>{dat.length} Apps founded</h1>
                  <div class="dropdown dropdown-bottom dropdown-center">
-  <div tabindex="0" role="button" class="btn m-1">Sort By:{sort&&sort} ⬇️</div>
+  <div tabindex="0" role="button" class="btn m-1">Sort By:{sort} ⬇️</div>
   <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
     <li onClick={()=>handleClick("title")}><a>Title</a></li>
     <li onClick={()=>handleClick("rating")}><a>Rating</a></li>
@@ -46,7 +54,7 @@ const Install = () => {
         {
               dat.map(d=>
                 
-                    <div className='bg-gray-100 p-5 '>
+                    <div key={d.id}className='bg-gray-100 p-5 '>
                     <div className='flex   justify-between items-center bg-white p-4'>
                         <div className='flex gap-5 items-center'>
                             <div><img src={d.image} className='w-[50px] h-[50px]' alt="" /></div>
@@ -63,7 +71,7 @@ const Install = () => {
                         
                         </div>
                         </div>
-                        <button class="btn bg-green-500 text-white my-3" >UnInstall</button>
+                        <button class="btn bg-green-500 text-white my-3"  onClick={() => handleUninstall(d.id)}>UnInstall</button>
                     </div>
                     
                 </div>
