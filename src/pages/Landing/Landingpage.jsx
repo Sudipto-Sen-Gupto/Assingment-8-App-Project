@@ -20,7 +20,7 @@ const Landingpage = () => {
 
      useEffect(() => {
     const storedApps = getStoreData(); 
-    if (storedApps.includes(id)) {
+    if (storedApps.includes(intId)) {
       setInstalled(true);
     }
     return setInstalled(false)

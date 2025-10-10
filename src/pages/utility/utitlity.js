@@ -4,7 +4,8 @@ export const getStoreData=()=>{
     const storedData=localStorage.getItem("read");
     if(storedData){
         const storage=JSON.parse(storedData);
-     return storage;
+         return storage;
+     
     }
     else {
         return [];
