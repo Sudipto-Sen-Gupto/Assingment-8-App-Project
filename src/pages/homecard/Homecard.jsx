@@ -1,11 +1,13 @@
 import React from 'react';
 import { Download,Star } from 'lucide-react';
+import { Link } from 'react-router';
 
 const Homecard = ({datum}) => {
     // console.log(datum);
-    const {image,title,downloads,ratingAvg}=datum;
+    const {id,image,title,downloads,ratingAvg}=datum;
     return (
         <div className='mx-auto'>
+            <Link to={`app/landing/${id}`}>
             <div className='w-full rounded-2xl p-4 bg-white m-4  '>
             <img src={image} alt="" className='w-[170px] h-[170px] mx-auto' />
             <h1 className='text-center text-xl font-bold my-2'>{title}</h1>
@@ -20,6 +22,7 @@ const Homecard = ({datum}) => {
                     
             </div>
         </div>
+            </Link>
                
         </div>
     );

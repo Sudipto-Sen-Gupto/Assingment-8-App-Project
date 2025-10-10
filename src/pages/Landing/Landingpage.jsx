@@ -1,7 +1,9 @@
-import React from 'react';
+// import React, { useState } from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import { Download, DownloadIcon, Star, ThumbsUp } from 'lucide-react';
 import Chart from '../chart/Chart';
+// import { toast } from 'react-toastify';
+import { addToDB } from '../utility/utitlity';
 
 const Landingpage = () => {
     const {id}=useParams();
@@ -13,14 +15,23 @@ const Landingpage = () => {
     console.log(singleData.title);
     const {image,title,companyName,ratingAvg,downloads,reviews,ratings,description}=singleData;
     
+    // const[click,setClick]=useState('Install Now (291MB)')
+    const handleClick=(id)=>{
+          
+        //   setClick("Installed")
+        //   toast(` ${title} install `)
+         addToDB(id)
+    }
+
     
+
     
     return (
         
             <div className='max-w-[1400px] mx-auto'>
-           <div className='p-4 md:flex gap-20'>
+           <div className='p-4 md:flex gap-20 items-center'>
             <div >
-                <img src={image} className='w-[150px] h-[150px]'  alt="" />
+                <img src={image} className='w-[300px] h-[300px] mx-auto'  alt=""  />
             </div>
             <div >
                 <div className='my-4'><h1 className='text-2xl font-bold'>{title}</h1>
@@ -39,7 +50,7 @@ const Landingpage = () => {
                       <p>Total reviews</p>
                       <h1 className='text-2xl font-bold'>{reviews}</h1></div>
                 </div>
-                 <button class="btn bg-green-500 text-white my-3">Install Now   (291MB)</button>
+                 <button class="btn bg-green-500 text-white my-3" onClick={()=>handleClick(id)}>Install</button>
             </div>
                    
            </div>
@@ -47,7 +58,7 @@ const Landingpage = () => {
                   <div>
                     <Chart ratings={ratings}></Chart>
                   </div>
-                  <div className='my-5'>
+                  <div className='my-5 p-5 text-justify'>
                         <h1 className='font-bold'>Description</h1>
                         <p>{description}</p>
                   </div>
