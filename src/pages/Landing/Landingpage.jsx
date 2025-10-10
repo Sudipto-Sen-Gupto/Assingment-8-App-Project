@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import { Download, Star, ThumbsUp } from 'lucide-react';
 import Chart from '../chart/Chart';
 import { toast } from 'react-toastify';
-import { addToDB } from '../utility/utitlity';
+import { addToDB,getStoreData } from '../utility/utitlity';
 
 const Landingpage = () => {
     const {id}=useParams();
@@ -17,6 +17,14 @@ const Landingpage = () => {
     
     
     const [installed, setInstalled] = useState(false);
+
+     useEffect(() => {
+    const storedApps = getStoreData(); 
+    if (storedApps.includes(id)) {
+      setInstalled(true);
+    }
+    return setInstalled(false)
+  }, [intId]);
 
     const handleClick=(id)=>{
           
